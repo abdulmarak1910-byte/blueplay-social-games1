@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS users (id BIGSERIAL PRIMARY KEY, username VARCHAR(32) UNIQUE NOT NULL, password_hash TEXT NOT NULL, demo_credits INTEGER NOT NULL DEFAULT 1000 CHECK (demo_credits >= 0), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS play_history (id BIGSERIAL PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, game_key TEXT NOT NULL, result JSONB NOT NULL, credits_before INTEGER NOT NULL, credits_after INTEGER NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE INDEX IF NOT EXISTS play_history_user_idx ON play_history(user_id, created_at DESC);
